@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Texas Built Construction — Design-Build Excellence in DFW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2EDE4;
+    --bg-warm: #EAE2D2;
+    --ink: #14110F;
+    --ink-soft: #2A2522;
+    --muted: #6B6259;
+    --line: #1411101A;
+    --paper: #FBF8F2;
+    --accent: #C4502A;
+    --accent-deep: #8E3717;
+    --sand: #D4C5A9;
+    --dark: #0E0C0A;
+    --dark-2: #1A1612;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Geist', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Pitch banner */
+  .pitch-banner {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 8px 32px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .pitch-banner .dot {
+    display: inline-block; width: 8px; height: 8px; background: var(--accent);
+    border-radius: 50%; margin-right: 8px; animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% {opacity:1} 50% {opacity:.4} }
+
+  /* Top Nav */
+  nav.main {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 32px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    backdrop-filter: blur(20px);
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    justify-self: center;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    justify-self: end;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 999px;
+    transition: background .2s, transform .2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+  .nav-cta svg { width: 14px; height: 14px; }
+
+  /* HERO */
+  .hero {
+    padding: 64px 32px 80px;
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+  }
+  .hero-meta {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-meta::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(56px, 7.5vw, 120px);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin-bottom: 32px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+  .hero h1 .underline {
+    position: relative;
+    white-space: nowrap;
+  }
+  .hero h1 .underline::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0.08em;
+    height: 0.08em;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: drawLine 1.2s cubic-bezier(.7,0,.3,1) .8s forwards;
+  }
+  @keyframes drawLine { to { transform: scaleX(1); } }
+
+  .hero-desc {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    padding: 16px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: all .25s;
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(196,80,42,.4); }
+  .btn-ghost { color: var(--ink); border-color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+  .btn .arrow { transition: transform .25s; }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  /* Hero image collage */
+  .hero-visual {
+    position: relative;
+    height: 600px;
+  }
+  .hero-img {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px -20px rgba(20,17,15,0.25);
+  }
+  .hero-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
+  }
+  .hero-img:hover img { transform: scale(1.05); }
+  .hero-img-1 {
+    width: 70%; height: 75%; top: 0; right: 0;
+    animation: float-in 1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .hero-img-2 {
+    width: 50%; height: 45%; bottom: 0; left: 0;
+    animation: float-in 1s cubic-bezier(.2,.7,.2,1) .15s both;
+  }
+  .hero-tag {
+    position: absolute;
+    bottom: -16px; right: 24%;
+    background: var(--paper);
+    padding: 14px 18px;
+    border-radius: 999px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 30px -10px rgba(20,17,15,0.2);
+    display: flex; align-items: center; gap: 8px;
+    animation: float-in 1s cubic-bezier(.2,.7,.2,1) .4s both;
+  }
+  .hero-tag::before {
+    content: '★';
+    color: var(--accent);
+  }
+  @keyframes float-in {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-corner {
+    position: absolute;
+    bottom: 40px; left: 32px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hero-corner .num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    text-transform: none;
+    font-weight: 500;
+  }
+
+  /* Marquee strip */
+  .marquee {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 24px 0;
+    overflow: hidden;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    animation: scroll 40s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+  .marquee-item em { font-style: italic; color: var(--accent); margin-right: 8px;}
+  .marquee-item::after {
+    content: '✦';
+    color: var(--accent);
+    font-size: 16px;
+    margin-left: 60px;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Three Pillars */
+  .pillars {
+    padding: 120px 32px;
+    background: var(--bg);
+  }
+  .section-head {
+    max-width: 1400px;
+    margin: 0 auto 80px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: end;
+  }
+  .section-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-top: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--accent); font-weight: 300; }
+
+  .pillars-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .pillar {
+    background: var(--bg);
+    padding: 56px 40px;
+    transition: background .3s;
+    cursor: default;
+  }
+  .pillar:hover { background: var(--paper); }
+  .pillar-num {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 32px;
+  }
+  .pillar h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 42px;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    line-height: 1;
+  }
+  .pillar h3 em { font-style: italic; font-weight: 300; }
+  .pillar p {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Featured Work */
+  .work {
+    padding: 120px 32px;
+    background: var(--paper);
+  }
+  .work-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 140px;
+    gap: 16px;
+  }
+  .project {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform .4s;
+  }
+  .project img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .4s;
+  }
+  .project:hover img { transform: scale(1.05); opacity: 0.7; }
+  .project-info {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px;
+    color: white;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    transform: translateY(100%);
+    transition: transform .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .project:hover .project-info { transform: translateY(0); }
+  .project-cat {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 6px;
+  }
+  .project-name {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .project-corner-label {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: rgba(20,17,15,0.7);
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  /* Bento layout */
+  .p1 { grid-column: 1/8; grid-row: 1/4; }
+  .p2 { grid-column: 8/13; grid-row: 1/3; }
+  .p3 { grid-column: 8/13; grid-row: 3/5; }
+  .p4 { grid-column: 1/5; grid-row: 4/6; }
+  .p5 { grid-column: 5/9; grid-row: 4/6; }
+  .p6 { grid-column: 9/13; grid-row: 5/7; }
+  .p7 { grid-column: 1/5; grid-row: 6/8; }
+  .p8 { grid-column: 5/9; grid-row: 6/8; }
+
+  .work-cta-row {
+    max-width: 1400px;
+    margin: 60px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+  .work-cta-row p {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  /* Services */
+  .services {
+    padding: 120px 32px;
+    background: var(--dark);
+    color: var(--bg);
+  }
+  .services .section-label { color: var(--sand); }
+  .services .section-label::before { background: var(--accent); }
+  .services .section-title { color: var(--bg); }
+  .services-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .service {
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 48px;
+    border-radius: 8px;
+    background: var(--dark-2);
+    transition: all .4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(196,80,42,0.15), transparent 60%);
+    opacity: 0;
+    transition: opacity .4s;
+  }
+  .service:hover { transform: translateY(-4px); border-color: rgba(196,80,42,0.3); }
+  .service:hover::before { opacity: 1; }
+  .service-num {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 32px;
+    letter-spacing: 0.05em;
+  }
+  .service h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 36px;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .service h3 em { font-style: italic; color: var(--sand); font-weight: 300; }
+  .service p {
+    color: #B5ACA0;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+  .service-features {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+  .service-features li {
+    padding: 12px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 14px;
+    color: #D5CCC0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .service-features li::before { content: ''; }
+  .service-features li span {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    color: var(--sand);
+    opacity: 0.6;
+  }
+  .service-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap .25s;
+  }
+  .service-link:hover { gap: 14px; }
+
+  /* Process */
+  .process {
+    padding: 120px 32px;
+    background: var(--bg-warm);
+  }
+  .process-track {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    position: relative;
+  }
+  .process-track::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 5%; right: 5%;
+    height: 1px;
+    background: var(--line);
+    z-index: 0;
+  }
+  .step {
+    position: relative;
+    z-index: 1;
+  }
+  .step-dot {
+    width: 80px; height: 80px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 24px;
+    transition: all .3s;
+  }
+  .step:hover .step-dot {
+    background: var(--ink);
+    color: var(--accent);
+    transform: scale(1.05);
+  }
+  .step h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .step p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* Testimonial */
+  .testimonial {
+    padding: 140px 32px;
+    background: var(--bg);
+    text-align: center;
+  }
+  .testimonial-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .testimonial-mark {
+    font-family: 'Fraunces', serif;
+    font-size: 120px;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+  .testimonial blockquote {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(28px, 3.5vw, 44px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+    color: var(--ink);
+  }
+  .testimonial blockquote em { font-style: italic; color: var(--accent); }
+  .testimonial-author {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .testimonial-author strong {
+    color: var(--ink);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 4px;
+    font-family: 'Geist', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* Clients */
+  .clients {
+    padding: 100px 32px;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .clients-head {
+    max-width: 1400px;
+    margin: 0 auto 56px;
+    text-align: center;
+  }
+  .clients-head .section-label { justify-content: center; display: inline-flex; }
+  .clients-head h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(28px, 3.5vw, 42px);
+    margin-top: 16px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .clients-head h3 em { font-style: italic; color: var(--accent); }
+  .clients-head .sub {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 16px;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .logo-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .logo-cell {
+    background: var(--paper);
+    aspect-ratio: 5/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+    transition: background .35s ease;
+    position: relative;
+  }
+  .logo-cell img {
+    max-width: 100%;
+    max-height: 72px;
+    object-fit: contain;
+    filter: grayscale(100%) contrast(0.85);
+    opacity: 0.55;
+    transition: filter .35s ease, opacity .35s ease, transform .35s ease;
+  }
+  .logo-cell:hover {
+    background: var(--bg);
+  }
+  .logo-cell:hover img {
+    filter: grayscale(0%) contrast(1);
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  .clients-footnote {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    text-align: center;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* BuilderTrend Section */
+  .buildertrend {
+    padding: 120px 32px;
+    background: var(--bg-warm);
+    position: relative;
+    overflow: hidden;
+  }
+  .buildertrend::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: radial-gradient(circle at top right, rgba(196,80,42,0.08), transparent 70%);
+    pointer-events: none;
+  }
+  .bt-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 96px;
+    align-items: center;
+    position: relative;
+  }
+  .bt-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bt-label::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  .bt-content h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(36px, 4.5vw, 60px);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+  }
+  .bt-content h2 em { font-style: italic; color: var(--accent); font-weight: 300; }
+  .bt-content > p {
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 36px;
+    max-width: 520px;
+  }
+  .bt-features {
+    list-style: none;
+    margin-bottom: 36px;
+  }
+  .bt-features li {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .bt-features li:last-child { border-bottom: 1px solid var(--line); }
+  .bt-features li .check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+  .bt-brandline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .bt-brandline .bt-logo {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+  .bt-brandline .bt-logo::before {
+    content: '⬢ ';
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  /* BuilderTrend Mockup Visual */
+  .bt-visual {
+    position: relative;
+    perspective: 1500px;
+  }
+  .bt-device {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 40px 80px -30px rgba(20,17,15,0.35), 0 10px 30px -10px rgba(20,17,15,0.15);
+    overflow: hidden;
+    transform: rotateY(-6deg) rotateX(2deg);
+    transform-origin: center;
+    transition: transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .bt-visual:hover .bt-device { transform: rotateY(-2deg) rotateX(1deg); }
+  .bt-device-bar {
+    background: #1A1612;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bt-device-bar .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+  }
+  .bt-device-bar .dot:nth-child(1) { background: #FF5F56; }
+  .bt-device-bar .dot:nth-child(2) { background: #FFBD2E; }
+  .bt-device-bar .dot:nth-child(3) { background: #27C93F; }
+  .bt-device-bar .url {
+    margin-left: 12px;
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    color: #B5ACA0;
+  }
+  .bt-device-body {
+    padding: 22px;
+    background: #FAF7F1;
+  }
+  .bt-device-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #E5DCC9;
+  }
+  .bt-device-head h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .bt-device-head .meta {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .bt-status {
+    background: rgba(196,80,42,0.1);
+    color: var(--accent);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .bt-status::before {
+    content: '';
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  .bt-device-photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .bt-device-photos img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .bt-device-stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .bt-stat {
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #E5DCC9;
+  }
+  .bt-stat .label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .bt-stat .value {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .bt-stat .value em {
+    font-style: italic;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .bt-timeline { margin-top: 8px; }
+  .bt-timeline-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid #E5DCC9;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .bt-timeline-item:first-child { border-top: none; padding-top: 0; }
+  .bt-timeline-item .time {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    flex-shrink: 0;
+    text-transform: uppercase;
+    padding-top: 2px;
+    min-width: 60px;
+  }
+  .bt-timeline-item .text strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .bt-floating-card {
+    position: absolute;
+    bottom: -28px;
+    left: -28px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 20px 40px -20px rgba(20,17,15,0.25);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 2;
+    transform: rotate(-2deg);
+  }
+  .bt-floating-card .icon {
+    width: 44px; height: 44px;
+    background: var(--ink);
+    color: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .bt-floating-card .info .label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .bt-floating-card .info .value {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* Press */
+  .press {
+    padding: 100px 32px;
+    background: var(--bg);
+  }
+  .press-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+    padding: 60px;
+    background: var(--paper);
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  .press-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .press h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .press h3 em { font-style: italic; color: var(--accent); }
+  .press p {
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .press .publication {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 56px;
+    color: var(--ink);
+    line-height: 1;
+    text-align: center;
+  }
+  .press .publication small {
+    display: block;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-style: normal;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+
+  /* CTA */
+  .cta {
+    padding: 160px 32px;
+    background: var(--ink);
+    color: var(--bg);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(196,80,42,0.15) 0%, transparent 50%);
+    animation: rotate 30s linear infinite;
+  }
+  @keyframes rotate { to { transform: rotate(360deg); } }
+  .cta-inner { position: relative; max-width: 900px; margin: 0 auto; }
+  .cta h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+  .cta h2 em { font-style: italic; color: var(--accent); }
+  .cta p {
+    font-size: 18px;
+    color: #B5ACA0;
+    margin-bottom: 48px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .cta .btn-primary { background: var(--accent); }
+  .cta .btn-primary:hover { background: var(--bg); color: var(--ink); }
+  .cta .btn-ghost { color: var(--bg); border-color: var(--bg); }
+  .cta .btn-ghost:hover { background: var(--bg); color: var(--ink); }
+
+  /* Footer */
+  footer {
+    background: var(--dark);
+    color: var(--bg);
+    padding: 80px 32px 32px;
+  }
+  .footer-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--bg);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .footer-brand .logo em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .footer-brand p {
+    color: #B5ACA0;
+    font-size: 14px;
+    max-width: 320px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .footer-col h5 {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a, .footer-col p {
+    color: #B5ACA0;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color .2s;
+    line-height: 1.5;
+  }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 32px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #6B6259;
+    text-transform: uppercase;
+  }
+  .socials { display: flex; gap: 16px; }
+  .socials a {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg);
+    text-decoration: none;
+    transition: all .25s;
+    font-size: 13px;
+  }
+  .socials a:hover { background: var(--accent); border-color: var(--accent); }
+
+  /* Reveal animations */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 48px 24px; gap: 48px; min-height: auto; }
+    .hero-visual { height: 400px; }
+    .nav-links { display: none; }
+    nav.main { grid-template-columns: 1fr auto; padding: 16px 20px; }
+    .section-head { grid-template-columns: 1fr; gap: 24px; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-track { grid-template-columns: repeat(2, 1fr); }
+    .process-track::before { display: none; }
+    .work-grid { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+    .p1, .p2, .p3, .p4, .p5, .p6, .p7, .p8 { grid-column: 1/2; grid-row: auto; }
+    .work-cta-row { flex-direction: column; gap: 24px; text-align: center; }
+    .logo-grid { grid-template-columns: repeat(2, 1fr); }
+    .bt-inner { grid-template-columns: 1fr; gap: 56px; }
+    .bt-device { transform: none; }
+    .bt-floating-card { left: 0; bottom: -20px; transform: rotate(-2deg) scale(0.9); }
+    .press-inner { grid-template-columns: 1fr; padding: 32px; gap: 32px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .pillars, .work, .services, .process, .testimonial, .clients, .press, .cta { padding: 80px 20px; }
+    .pitch-banner { font-size: 9px; padding: 6px 16px; }
+    .pitch-banner span:last-child { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Pitch context banner -->
+<div class="pitch-banner">
+  <span><span class="dot"></span>Redesign Concept · Texas Built Construction</span>
+  <span>Prepared as a Pitch Sample · v1.0</span>
+</div>
+
+<!-- NAV -->
+<nav class="main">
+  <a href="#" class="nav-logo">Texas<em>Built</em></a>
+  <div class="nav-links">
+    <a href="#work">Our Work</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">
+    Start a Project
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-meta">Plano · Dallas · Fort Worth · Prosper · Est. DFW</div>
+    <h1>
+      Built on <em>trust.</em><br>
+      Designed for the <span class="underline">way you work.</span>
+    </h1>
+    <p class="hero-desc">
+      A full in-house design-build firm serving the Dallas–Fort Worth Metroplex. From concept to keys — retail, restaurant, office, medical, industrial — under one roof, on one team, with one accountable point of contact.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">
+        Schedule Free Consultation
+        <span class="arrow">→</span>
+      </a>
+      <a href="#work" class="btn btn-ghost">
+        Explore Our Work
+      </a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img hero-img-1">
+      <img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/new-commercial-construction.jpg" alt="New commercial construction">
+    </div>
+    <div class="hero-img hero-img-2">
+      <img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/retail-building.jpg" alt="Retail build">
+    </div>
+    <div class="hero-tag">In-House · Design + Build</div>
+  </div>
+  <div class="hero-corner">
+    <span>SCROLL TO EXPLORE</span>
+    <span class="num">↓</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-item"><em>Retail</em></div>
+    <div class="marquee-item"><em>Restaurant</em></div>
+    <div class="marquee-item"><em>Medical</em></div>
+    <div class="marquee-item"><em>Office</em></div>
+    <div class="marquee-item"><em>Industrial</em></div>
+    <div class="marquee-item"><em>Co-working</em></div>
+    <div class="marquee-item"><em>Flex Space</em></div>
+    <div class="marquee-item"><em>Land Development</em></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="marquee-item"><em>Retail</em></div>
+    <div class="marquee-item"><em>Restaurant</em></div>
+    <div class="marquee-item"><em>Medical</em></div>
+    <div class="marquee-item"><em>Office</em></div>
+    <div class="marquee-item"><em>Industrial</em></div>
+    <div class="marquee-item"><em>Co-working</em></div>
+    <div class="marquee-item"><em>Flex Space</em></div>
+    <div class="marquee-item"><em>Land Development</em></div>
+  </div>
+</div>
+
+<!-- PILLARS -->
+<section class="pillars" id="about">
+  <div class="section-head reveal">
+    <div>
+      <div class="section-label">Our Driving Forces</div>
+    </div>
+    <h2 class="section-title">Three principles that <em>shape every project</em> we touch.</h2>
+  </div>
+  <div class="pillars-grid reveal">
+    <div class="pillar">
+      <div class="pillar-num">01 / Foundation</div>
+      <h3>Integrity<br><em>first.</em></h3>
+      <p>We have never left a project unfinished, and we have always exceeded our clients' expectations. Our word is the cornerstone of everything we build.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02 / Standard</div>
+      <h3>Quality<br><em>without compromise.</em></h3>
+      <p>From the first sketch to final walkthrough, our in-house team owns every detail. No outsourced design teams. No mystery subcontractors. Just craftsmanship.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03 / Promise</div>
+      <h3>Communication<br><em>always.</em></h3>
+      <p>Powered by BuilderTrend, you get real-time photos, schedules, and project updates from every phase — from anywhere, anytime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED WORK -->
+<section class="work" id="work">
+  <div class="section-head reveal">
+    <div>
+      <div class="section-label">Selected Work</div>
+    </div>
+    <h2 class="section-title">A portfolio built across <em>every private-sector market.</em></h2>
+  </div>
+  <div class="work-grid reveal">
+    <div class="project p1">
+      <div class="project-corner-label">Featured</div>
+      <img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/new-commercial-construction.jpg" alt="">
+      <div class="project-info">
+        <div class="project-cat">Commercial · New Build</div>
+        <div class="project-name">Ground-Up Commercial Development</div>
+      </div>
+    </div>
+    <div class="project p2">
+      <img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/retail-building.jpg" alt="">
+      <div class="project-info">
+        <div class="project-cat">Retail</div>
+        <div class="project-name">Retail Storefront</div>
+      </div>
+    </div>
+    <div class="project p3">
+      <img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/tenant-renovation.jpg" alt="">
+      <div class="project-info">
+        <div class="project-cat">Tenant Improvement</div>
+        <div class="project-name">Tenant Finish-Out</div>
+      </div>
+    </div>
+    <div class="project p4">
+      <img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/new-construction.jpg" alt="">
+      <div class="project-info">
+        <div class="project-cat">New Construction</div>
+        <div class="project-name">Custom Build</div>
+      </div>
+    </div>
+    <div class="project p5">
+      <img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/alma-retail-cover.jpg" alt="">
+      <div class="project-info">
+        <div class="project-cat">Retail · Multi-Tenant</div>
+        <div class="project-name">Alma Retail Center</div>
+      </div>
+    </div>
+    <div class="project p6">
+      <img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/dpm-mountain-creek.jpg" alt="">
+      <div class="project-info">
+        <div class="project-cat">Office / Flex</div>
+        <div class="project-name">DPM Mountain Creek</div>
+      </div>
+    </div>
+    <div class="project p7">
+      <img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/texas-built-construction-office-renovation.jpg" alt="">
+      <div class="project-info">
+        <div class="project-cat">Office Renovation</div>
+        <div class="project-name">Corporate HQ Redesign</div>
+      </div>
+    </div>
+    <div class="project p8">
+      <img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/commercial-real-estate.jpg" alt="">
+      <div class="project-info">
+        <div class="project-cat">CRE Development</div>
+        <div class="project-name">Commercial Real Estate</div>
+      </div>
+    </div>
+  </div>
+  <div class="work-cta-row reveal">
+    <p>"Diverse portfolio, single standard."</p>
+    <a href="#" class="btn btn-ghost">View Full Portfolio <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-head reveal">
+    <div>
+      <div class="section-label">What We Build</div>
+    </div>
+    <h2 class="section-title">Two paths.<br><em>One accountable team.</em></h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service">
+      <div class="service-num">— 01</div>
+      <h3>New <em>Commercial</em><br>Construction</h3>
+      <p>From land to lobby. We handle planning, design, estimating, permitting, and construction under one roof — eliminating the third-party design firms that don't share your timeline.</p>
+      <ul class="service-features">
+        <li>Pre-construction Planning <span>01</span></li>
+        <li>In-House Architectural Design <span>02</span></li>
+        <li>Transparent Estimating <span>03</span></li>
+        <li>Permitting & Approvals <span>04</span></li>
+        <li>Full-Scope Construction <span>05</span></li>
+      </ul>
+      <a href="#" class="service-link">Explore New Construction <span class="arrow">→</span></a>
+    </div>
+    <div class="service">
+      <div class="service-num">— 02</div>
+      <h3>Finish-Out <em>&</em><br>Renovation</h3>
+      <p>Tenant improvements, remodels, and office renovations executed with the same in-house rigor as a ground-up build — because your relaunch deserves the same attention as a grand opening.</p>
+      <ul class="service-features">
+        <li>Tenant Finish-Out <span>01</span></li>
+        <li>Office & Workspace Remodels <span>02</span></li>
+        <li>Restaurant & Retail Buildouts <span>03</span></li>
+        <li>Medical Suite Conversions <span>04</span></li>
+        <li>Co-working Adaptations <span>05</span></li>
+      </ul>
+      <a href="#" class="service-link">Explore Finish-Out <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-head reveal">
+    <div>
+      <div class="section-label">The Design-Build Advantage</div>
+    </div>
+    <h2 class="section-title">One method.<br>One team. <em>One result.</em></h2>
+  </div>
+  <div class="process-track reveal">
+    <div class="step">
+      <div class="step-dot">01</div>
+      <h4>Discovery</h4>
+      <p>We sit down, understand your vision, your budget, and your non-negotiables.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot">02</div>
+      <h4>Design</h4>
+      <p>Our in-house creative team translates ideas into precise architectural plans.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot">03</div>
+      <h4>Estimate</h4>
+      <p>Transparent, line-itemed pricing — no mid-build surprises. Ever.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot">04</div>
+      <h4>Build</h4>
+      <p>Construction operations execute the design. Daily updates via BuilderTrend.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot">05</div>
+      <h4>Deliver</h4>
+      <p>On time, within budget, ready for business — the way it should be.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDERTREND -->
+<section class="buildertrend">
+  <div class="bt-inner">
+    <div class="bt-content reveal">
+      <div class="bt-label">Our Technology Stack</div>
+      <h2>Your project<br>in your pocket, <em>every step of the way.</em></h2>
+      <p>Texas Built Construction utilizes BuilderTrend to give clients instant, transparent updates from every phase of construction — accessible anywhere, anytime.</p>
+      <ul class="bt-features">
+        <li><span class="check">✓</span> Live photos from the field as work progresses</li>
+        <li><span class="check">✓</span> Real-time messaging between you, the field, and project team</li>
+        <li><span class="check">✓</span> Schedule visibility — see when each discipline is on site</li>
+        <li><span class="check">✓</span> Confirm finish selections through an intuitive interface</li>
+        <li><span class="check">✓</span> Document storage for plans, contracts, and approvals</li>
+      </ul>
+      <div class="bt-brandline">
+        <span>Powered by</span>
+        <span class="bt-logo">Buildertrend</span>
+      </div>
+    </div>
+    <div class="bt-visual reveal">
+      <div class="bt-device">
+        <div class="bt-device-bar">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="url">app.buildertrend.com/texasbuilt/project</span>
+        </div>
+        <div class="bt-device-body">
+          <div class="bt-device-head">
+            <div>
+              <h4>Alma Retail Center</h4>
+              <div class="meta">Project #TXB-2026-04 · Plano, TX</div>
+            </div>
+            <span class="bt-status">On Schedule</span>
+          </div>
+          <div class="bt-device-photos">
+            <img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/new-construction.jpg" alt="">
+            <img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/tenant-renovation.jpg" alt="">
+            <img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/dpm-mountain-creek.jpg" alt="">
+          </div>
+          <div class="bt-device-stat-row">
+            <div class="bt-stat">
+              <div class="label">Progress</div>
+              <div class="value">68<em>%</em></div>
+            </div>
+            <div class="bt-stat">
+              <div class="label">Days Left</div>
+              <div class="value">42</div>
+            </div>
+            <div class="bt-stat">
+              <div class="label">Budget</div>
+              <div class="value">On <em>track</em></div>
+            </div>
+          </div>
+          <div class="bt-timeline">
+            <div class="bt-timeline-item">
+              <div class="time">Today</div>
+              <div class="text"><strong>Framing inspection</strong> passed · 23 photos uploaded</div>
+            </div>
+            <div class="bt-timeline-item">
+              <div class="time">Yesterday</div>
+              <div class="text"><strong>MEP rough-in</strong> 90% complete · Electrical on site</div>
+            </div>
+            <div class="bt-timeline-item">
+              <div class="time">2 Days</div>
+              <div class="text"><strong>Drywall delivery</strong> scheduled · Confirmed by PM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bt-floating-card">
+        <div class="icon">★</div>
+        <div class="info">
+          <div class="label">Client Rating</div>
+          <div class="value">"Always informed."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="testimonial-inner reveal">
+    <div class="testimonial-mark">"</div>
+    <blockquote>
+      Texas Built has <em>never had a project they couldn't handle.</em> The estimating was honest from day one, the communication never stopped, and they delivered exactly what we drew up — on time.
+    </blockquote>
+    <div class="testimonial-author">
+      <strong>Commercial Client · DFW</strong>
+      VERIFIED PROJECT REVIEW
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients">
+  <div class="clients-head reveal">
+    <div class="section-label">Client Spotlight</div>
+    <h3>Brands and businesses<br>we've <em>built for.</em></h3>
+    <p class="sub">A short list of great Texas companies that have trusted us with their space — from national franchises to fast-growing local operators.</p>
+  </div>
+  <div class="logo-grid reveal">
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/tint-world.png" alt="Tint World"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/mulberrys.png" alt="Mulberrys"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/texas-health-addison.png" alt="Texas Health Addison"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/escape-rooms.png" alt="Room 5280 Escape Rooms"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/3-1-reality.png" alt="3:1 Realty"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/overhead-door-bcj.png" alt="Overhead Door BCJ"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/sweet-art.png" alt="Sweet Art"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/verus-commercial.png" alt="Verus Commercial"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/lifetime-fitness.png" alt="Lifetime Fitness"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/celtic-christian-church.png" alt="The Celtic Christian Church"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/drafter-guy.png" alt="The Drafter Guy"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/ch-lonestar-promo-logo.png" alt="CH Lonestar Promo"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/kayak-instruction.png" alt="Kayak Instruction"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/noble-wolf-vodka.png" alt="Noble Wolf Vodka"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/glk.png" alt="God Loves Kids"></div>
+    <div class="logo-cell"><img src="https://www.txbuiltconstruction.com/wp-content/uploads/2023/11/pem.png" alt="PEM"></div>
+  </div>
+  <div class="clients-footnote">— and many more across DFW —</div>
+</section>
+
+<!-- PRESS -->
+<section class="press">
+  <div class="press-inner reveal">
+    <div>
+      <div class="press-label">★ As Featured In</div>
+      <h3>Featured in <em>The Dallas Morning News</em> on the real cost of commercial additions.</h3>
+      <p>Our principals were invited to weigh in on what business owners actually need to budget when expanding their footprint — straight talk from a Texas builder.</p>
+      <a href="#" class="btn btn-ghost">Read the Article <span class="arrow">→</span></a>
+    </div>
+    <div class="publication">
+      Dallas<br>Morning<br>News
+      <small>July 2023 · Abode Section</small>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="cta-inner">
+    <h2>Let's build something <em>great together.</em></h2>
+    <p>Free project consultation. No pressure, no obligation — just an honest conversation about your vision, your timeline, and what it'll really cost.</p>
+    <div class="cta-actions">
+      <a href="tel:9722190729" class="btn btn-primary">
+        Call (972) 219-0729
+        <span class="arrow">→</span>
+      </a>
+      <a href="#" class="btn btn-ghost">
+        Start Online
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Texas<em>Built</em></div>
+      <p>A full in-house design-build firm serving the DFW Metroplex. Integrity. Quality. Communication.</p>
+      <div class="socials">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Houzz">h</a>
+        <a href="#" aria-label="Pinterest">p</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Offices</h5>
+      <ul>
+        <li><p>6301 Gaston Ave<br>Dallas, TX 75214</p></li>
+        <li><p>6777 Camp Bowie Blvd<br>Fort Worth, TX 76116</p></li>
+        <li><p>130 N Preston Rd<br>Prosper, TX 75078</p></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Build</h5>
+      <ul>
+        <li><a href="#">New Commercial</a></li>
+        <li><a href="#">Finish-Out</a></li>
+        <li><a href="#">Renovation</a></li>
+        <li><a href="#">Development</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">Who We Are</a></li>
+        <li><a href="#">Giving Back</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="mailto:projects@txbuiltconstruction.com">projects@txbuiltconstruction.com</a></li>
+        <li><a href="tel:9722190729">(972) 219-0729</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Texas Built Construction · All Rights Reserved</div>
+    <div>AIA Allied · NAHB · TAB · VA Approved · James Hardie Elite</div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth nav scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+
+</body>
+</html>
